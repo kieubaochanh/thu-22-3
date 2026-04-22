@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Lá Thư</title>
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:"Times New Roman", serif;
+}
+
+.envelope{
+    position:relative;
+    width:380px;
+    height:240px;
+    background:#f08080;
+    cursor:pointer;
+    perspective:1000px;
+}
+
+.cover{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#e06666;
+    transform-origin:top;
+    transition:1s;
+}
+
+.letter{
+    position:absolute;
+    background:white;
+    width:90%;
+    height:200px;
+    top:20px;
+    left:5%;
+    padding:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transform:translateY(100px);
+    opacity:0;
+    transition:1s;
+    overflow:auto;
+}
+
+#text{
+    white-space: pre-line;
+    line-height:1.6;
+    font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()">
+    <div class="cover"></div>
+
+    <div class="letter">
+        <p id="text"></p>
+    </div>
+</div>
+
+<script>
+
+let text = `Gạo nìi,
+
+Hôm nay là ngày 22/3, thế là còn 1 tháng nữa là mình tròn 1 năm bên nhau rùii Gạo nhỉ.
+
+Và sắp tới đây mình cũng phải thi 1 kỳ thi vô cùng quan trọng đó là đánh giá năng lực. Đối với anh giờ đây mọi thứ đều đang trở nên khó khăn và áp lực hơn bao giờ hết tại vì mọi cuộc thi đều quyết định số phận của anh sau này sẽ ra sao.
+
+Anh cũng có rất nhiều điều muốn nói với em lắm nhưng vì anh sợ nên anh cũng chẳng dám nói ra . Bây giờ anh thấy áp lực lắm, vì cuộc thi lần này không chỉ quyết định tương lai của mỗi mình anh mà nó còn ảnh hưởng đến tương lai của cả gia đình anh sau này.
+
+Và nó ảnh hưởng đến ướt mơ của anh, anh không muốn những người thân yêu của anh phải sống 1 cuộc sống khổ cực nữa nên anh muốn dốc hết sức để đạt được điều đó. Bây giờ đây anh cảm giác như cả vũ trụ như muốn chống lại anh, anh lúc nào cũng trong tình trạng ức chế và khó chịu hết. 
+
+Anh ước gì bây giờ thời gian có thể trôi chậm lại 1 chút để anh cảm thấy dễ thở hơn.
+
+Gạo nìi sắp thi òii đó em phải cố gắng lên đó nhaa, anh cũng không muốn bản thân mình làm ảnh huơgr đến việc học của em. Anh cũng mong em có thể tự tin vào bản thân, dám mơ lớn, dám nghĩ lớn mà không phải sợ hãi điều gì hết,
+
+em đừng nghĩ mình không thể làm được mà anh mong em có thể nghĩ rằng đó chính là mục tiêu của em và em nhất định phải đạt được nó và nếu không được thì mình có thể làm lại. Em hãy mơ lớn lên và dùng hết tầm quyết của mình vào nó thì em sẽ đạt được nó thôi, hong có dì phải lo sợ hết.
+
+Sau khi thi xong đợt 1 anh dắt Gạo ii ăn 1 bữa thật là đã nháa! Gạo chịu hongg
+
+Dạo gần đây anh có sử dụng 1 loại thuốc để giúp anh giảm căng thẳng và áp lực, anh cũng thấy nó có hiệu quả lắm, và anh chỉ dùng nó khi mà anh cảm thấy quá áp lực thôi, anh cũng không muốn lạm dụng nó đâu, nhưng mà nó cũng giúp anh rất nhiều trong việc giảm căng thẳng và giúp anh có thể tập trung hơn vào việc học nữa.
+
+Nó giúp cảm thấy thư giản hơn đỡ ngộp ngạt hơn, và anh cũng hiểu lí do tại sao nhiều người lại sử dụng nó.
+
+Anh cảm ơn em suốt khoảng thời gan qua đã luôn ở bên cạnh anh, luôn ủng hộ anh, luôn động viên anh, mặc dù đôi lúc anh hơi cáu, hay cục súc, anh xin lỗi em. Tại anh phải ránh vác nhiều thứ trên lưng quá, anh không thể kiểm soát được tất cả. Bây giờ anh cũng nhạy cảm lắm, anh rất dễ cáu rắc với mọi thứ,
+
+anh mong em cũng có thể nhẹ nhàng với anh 1 chút nếu anh làm sai ý của em.
+
+Anh yêu bé Gạo nhiều!!
+
+Thương em rất nhiều.
+
+-Bảo Chánh-`;
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,25);
+    }
+}
+
+function openLetter(){
+
+    document.querySelector(".cover").style.transform="rotateX(180deg)";
+
+    let letter = document.querySelector(".letter");
+
+    letter.style.transform="translateY(-50px)";
+    letter.style.opacity="1";
+
+    setTimeout(typeWriter,500);
+}
+
+</script>
+
+</body>
+</html>
